@@ -7,7 +7,7 @@ load_dotenv()
 
 from rag.loader import load_pdf
 from rag.embedding import get_vector_store
-from rag.chain import execute_chain, get_sources
+from rag.chain import execute_chain
 
 st.set_page_config(page_title="DocuMind", page_icon="🧠", layout="wide")
 
@@ -17,7 +17,14 @@ st.caption("Chat with any PDF using AI")
 # ---- SIDEBAR ----
 with st.sidebar:
     st.header("📄 Upload your PDF")
-    uploaded_file = st.file_uploader("Choose a PDF file", type="pdf")
+    if "uploader_key" not in st.session_state:
+        st.session_state.uploader_key = 0
+
+    uploaded_file = st.file_uploader(
+        "Choose a PDF file",
+        type="pdf",
+        key=f"uploader_{st.session_state.uploader_key}"
+    )
 
     # initialize processed files tracker
     if "processed_files" not in st.session_state:
@@ -31,7 +38,7 @@ with st.sidebar:
                     tmp.write(uploaded_file.read())
                     tmp_path = tmp.name
 
-                chunks = load_pdf(tmp_path)
+                chunks = load_pdf(tmp_path, uploaded_file.name)
                 os.unlink(tmp_path)
 
                 if "vector_store" not in st.session_state:
@@ -53,6 +60,9 @@ with st.sidebar:
 
     # reset button
     if st.button("🗑️ Clear and upload new PDF"):
+        if "vector_store" in st.session_state:
+            st.session_state.vector_store.delete_collection()
+        st.session_state.uploader_key += 1
         for key in ["vector_store", "messages", "processed_files"]:
             if key in st.session_state:
                 del st.session_state[key]
@@ -81,15 +91,16 @@ if question := st.chat_input("Ask something about your PDF..."):
                 retriever = st.session_state.vector_store.as_retriever(
                     search_kwargs={"k": 4}
                 )
-                answer = execute_chain(retriever, question)
-                sources = get_sources(retriever, question)
+                sources = retriever.invoke(question)
+                answer = execute_chain(sources, question)
 
             st.markdown(answer)
 
             with st.expander("📚 Sources"):
                 for i, doc in enumerate(sources):
-                    page = doc.metadata.get("page", "?")
-                    st.markdown(f"**Chunk {i+1} — Page {page + 1}**")
+                    page = doc.metadata["page"] + 1
+                    source = doc.metadata["source"]
+                    st.markdown(f"**{i+1}. {source} — Page {page}**")
                     st.caption(doc.page_content[:300] + "...")
 
         st.session_state.messages.append({"role": "assistant", "content": answer})

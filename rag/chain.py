@@ -1,7 +1,6 @@
 from langchain_groq import ChatGroq
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnablePassthrough
 import os
 
 template = """
@@ -26,21 +25,18 @@ def format_docs(docs):
     return "\n\n".join(doc.page_content for doc in docs)
 
 
-def execute_chain(retriever, question):
+def execute_chain(docs, question):
     llm = ChatGroq(
         model="openai/gpt-oss-20b",
         temperature=0.2,
         api_key=os.getenv("GROQ_API_KEY")
     )
-    pipeline = (
-        {
-            "context": retriever | format_docs,
-            "question": RunnablePassthrough()
-        }
-        | prompt | llm | StrOutputParser()
-    )
-    return pipeline.invoke(question)
+    
+    pipeline = prompt | llm | StrOutputParser()
+    return pipeline.invoke({
+        "context": format_docs(docs),
+        "question": question
+    })
 
 
-def get_sources(retriever, question):
-    return retriever.invoke(question)
+

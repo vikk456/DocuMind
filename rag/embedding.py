@@ -1,9 +1,10 @@
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import Chroma
+import uuid
 
 def get_vector_store(chunks):
     embedder = HuggingFaceEmbeddings(
         model_name = "sentence-transformers/all-MiniLM-L6-v2"
     )
-    vector_store = Chroma.from_documents(chunks, embedder)
+    vector_store = Chroma.from_documents(chunks, embedder, collection_name= f"documind-{uuid.uuid4().hex}")
     return vector_store
