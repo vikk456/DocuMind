@@ -1,0 +1,6 @@
+question,file,pages
+What input image size does the model take?,pneumonia_paper.pdf,3
+Why do some patients see a doctor too late?,pneumonia_paper.pdf,2
+What does Inplace-ABN do?,pneumonia_paper.pdf,4
+How many pneumonia images are in the TRAIN folder?,pneumonia_paper.pdf,4
+What accuracy did CNN-ELM get without CLAHE and PCA?,pneumonia_paper.pdf,5
