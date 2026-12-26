@@ -1,6 +1,8 @@
 import csv
 import re
+import sys
 from pathlib import Path
+from rag.retriever import HybridRetriever
 
 from rag.embedding import get_vector_store
 from rag.loader import load_pdf
@@ -14,12 +16,15 @@ def load_questions():
         return list(csv.DictReader(f))
 
 
-def build_store(questions):
+def build_retriever(questions, mode):
     chunks = []
     for name in sorted({q["file"] for q in questions}):
         chunks += load_pdf(str(EVAL_DIR / "pdfs" / name), name)
     print(f"Indexed {len(chunks)} chunks\n")
-    return get_vector_store(chunks)
+    store = get_vector_store(chunks)
+    if mode == "hybrid":
+        return HybridRetriever(store, chunks, k=K)
+    return store.as_retriever(search_kwargs={"k": K})
 
 
 def find_position(docs, file, pages):
@@ -31,8 +36,9 @@ def find_position(docs, file, pages):
 
 
 def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "vector"
     questions = load_questions()
-    retriever = build_store(questions).as_retriever(search_kwargs={"k": K})
+    retriever = build_retriever(questions, mode)
 
     positions = []
     for q in questions:

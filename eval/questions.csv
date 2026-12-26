@@ -1,11 +1,17 @@
 question,file,pages
-What input image size does the model take?,pneumonia_paper.pdf,3
-Why do some patients see a doctor too late?,pneumonia_paper.pdf,2
+What input image size does T-ResNet take?,pneumonia_paper.pdf,3
+Which milder illnesses are early pneumonia symptoms confused with?,pneumonia_paper.pdf,2
 What does Inplace-ABN do?,pneumonia_paper.pdf,4
 How many pneumonia images are in the TRAIN folder?,pneumonia_paper.pdf,4
-What accuracy did CNN-ELM get without CLAHE and PCA?,pneumonia_paper.pdf,5
-How many kids die from pneumonia every day?,pneumonia_paper.pdf,1
+What accuracy did T-ResNet get for viral pneumonia?,pneumonia_paper.pdf,5
+How many COVID-19 images were in the first release of the database?,pneumonia_paper.pdf,4
 Who wrote the Lung-GANs paper?,pneumonia_paper.pdf,6
 Which publisher released the MSD-Net paper?,pneumonia_paper.pdf,6
-What accuracy did the plain CNN get?,pneumonia_paper.pdf,5
 What accuracy did CNN-ELM get with 4 classes?,pneumonia_paper.pdf,5
+Which bacteria does vaccination protect against?,pneumonia_paper.pdf,"1, 2"
+What clipping factor and tile size were used for CLAHE?,elm_paper.pdf,4
+What p-value came out of the t-test?,elm_paper.pdf,11
+How old were the patients in the dataset?,elm_paper.pdf,12
+Who invented the extreme learning machine?,elm_paper.pdf,"6, 14"
+How long did multiclass testing take with the hybrid CNN-PCA?,elm_paper.pdf,9
+How accurate was the final model at telling healthy from sick?,elm_paper.pdf,"1, 10, 13"

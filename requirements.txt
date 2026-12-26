@@ -9,3 +9,4 @@ streamlit
 pypdf
 python-dotenv
 sentence-transformers
+rank-bm25
