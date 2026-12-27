@@ -8,6 +8,7 @@ load_dotenv()
 from rag.loader import load_pdf
 from rag.embedding import get_vector_store
 from rag.chain import execute_chain
+from rag.retriever import HybridRetriever
 
 st.set_page_config(page_title="DocuMind", page_icon="🧠", layout="wide")
 
@@ -43,8 +44,10 @@ with st.sidebar:
 
                 if "vector_store" not in st.session_state:
                     st.session_state.vector_store = get_vector_store(chunks)
+                    st.session_state.chunks = chunks
                 else:
                     st.session_state.vector_store.add_documents(chunks)
+                    st.session_state.chunks += chunks
 
                 st.session_state.processed_files.add(uploaded_file.name)
 
@@ -63,7 +66,7 @@ with st.sidebar:
         if "vector_store" in st.session_state:
             st.session_state.vector_store.delete_collection()
         st.session_state.uploader_key += 1
-        for key in ["vector_store", "messages", "processed_files"]:
+        for key in ["vector_store", "messages", "processed_files", "chunks"]:
             if key in st.session_state:
                 del st.session_state[key]
         st.rerun()
@@ -88,8 +91,10 @@ if question := st.chat_input("Ask something about your PDF..."):
 
         with st.chat_message("assistant"):
             with st.spinner("Thinking..."):
-                retriever = st.session_state.vector_store.as_retriever(
-                    search_kwargs={"k": 4}
+                retriever = HybridRetriever(
+                    st.session_state.vector_store,
+                    st.session_state.chunks,
+                    k=4,
                 )
                 sources = retriever.invoke(question)
                 answer = execute_chain(sources, question)
