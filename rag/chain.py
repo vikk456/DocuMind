@@ -4,7 +4,15 @@ from langchain_core.output_parsers import StrOutputParser
 import os
 
 template = """
-answer the question based on the context provided
+You answer questions about the user's PDF documents.
+
+Rules:
+1. Use only the information in the context below. Do not use your own knowledge.
+2. If the context does not contain the answer, reply with exactly this sentence:
+   I couldn't find this in the document.
+3. If the context answers only part of the question, answer that part and say what is missing.
+4. Keep names and numbers exactly as they are written in the context.
+5. Use plain Markdown. Do not use HTML tags.
 
 Context:
 {context}
