@@ -1,26 +1,26 @@
-question,file,pages
-What input image size does T-ResNet take?,pneumonia_paper.pdf,3
-Which milder illnesses are early pneumonia symptoms confused with?,pneumonia_paper.pdf,2
-What does Inplace-ABN do?,pneumonia_paper.pdf,4
-How many pneumonia images are in the TRAIN folder?,pneumonia_paper.pdf,4
-What accuracy did T-ResNet get for viral pneumonia?,pneumonia_paper.pdf,5
-How many COVID-19 images were in the first release of the database?,pneumonia_paper.pdf,4
-Who wrote the Lung-GANs paper?,pneumonia_paper.pdf,6
-Which publisher released the MSD-Net paper?,pneumonia_paper.pdf,6
-What accuracy did CNN-ELM get with 4 classes?,pneumonia_paper.pdf,5
-Which environmental factor should be reduced to lower pneumonia cases?,pneumonia_paper.pdf,2
-What output dimensions are obtained after the SpaceToDepth block and convolution layer?,pneumonia_paper.pdf,3
-Which components form the T-ResNet architecture?,pneumonia_paper.pdf,3
-How many normal and pneumonia images are present in the VALIDATION directory?,pneumonia_paper.pdf,4
-What kind of app do the authors suggest for giving treatment advice?,pneumonia_paper.pdf,5
-What clipping factor and tile size were used for CLAHE?,elm_paper.pdf,4
-What p-value came out of the t-test?,elm_paper.pdf,11
-How old were the patients in the dataset?,elm_paper.pdf,12
-Which graphics card was used for training?,elm_paper.pdf,8
-How long did multiclass testing take with the hybrid CNN-PCA?,elm_paper.pdf,9
-How long did binary testing take with the hybrid CNN-PCA?,elm_paper.pdf,10
-Did the authors consider their dataset balanced?,elm_paper.pdf,12
-What was the ratio of normal to bacterial to viral images?,elm_paper.pdf,12
-Why is feature standardization performed before applying PCA?,elm_paper.pdf,5
-How many hidden nodes and output nodes are used in the ELM architecture?,elm_paper.pdf,6
-Which optimizer and how many epochs were used to train the CNN?,elm_paper.pdf,5
+question,file,pages,ans
+What input image size does T-ResNet take?,pneumonia_paper.pdf,3,224X224X3
+Which milder illnesses are early pneumonia symptoms confused with?,pneumonia_paper.pdf,2,common cold or flu
+What does Inplace-ABN do?,pneumonia_paper.pdf,4,batch size is increased
+How many pneumonia images are in the TRAIN folder?,pneumonia_paper.pdf,4,"3,883 pneumonia images"
+What accuracy did T-ResNet get for viral pneumonia?,pneumonia_paper.pdf,5,T-Resnet Bacterial Pneumonia 100 Normal 100 Viral Pneumonia 100
+How many COVID-19 images were in the first release of the database?,pneumonia_paper.pdf,4,219 COVID-19 images
+Who wrote the Lung-GANs paper?,pneumonia_paper.pdf,6,P. Yadav
+Which publisher released the MSD-Net paper?,pneumonia_paper.pdf,6,Tech. Sci. Press
+What accuracy did CNN-ELM get with 4 classes?,pneumonia_paper.pdf,5,(4 classes) Bacterial Pneumonia 95.33
+Which environmental factor should be reduced to lower pneumonia cases?,pneumonia_paper.pdf,2,air pollution
+What output dimensions are obtained after the SpaceToDepth block and convolution layer?,pneumonia_paper.pdf,3,56X56X64
+Which components form the T-ResNet architecture?,pneumonia_paper.pdf,3,"Optimized Layers, Block-type Selections"
+How many normal and pneumonia images are present in the VALIDATION directory?,pneumonia_paper.pdf,4,8 normal and 8 pneumonia
+What kind of app do the authors suggest for giving treatment advice?,pneumonia_paper.pdf,5,real-time treatment suggestions
+What clipping factor and tile size were used for CLAHE?,elm_paper.pdf,4,tile size of 8
+What p-value came out of the t-test?,elm_paper.pdf,11,0.031
+How old were the patients in the dataset?,elm_paper.pdf,12,children patients of one to
+Which graphics card was used for training?,elm_paper.pdf,8,GTX 1650
+How long did multiclass testing take with the hybrid CNN-PCA?,elm_paper.pdf,9,0.00099
+How long did binary testing take with the hybrid CNN-PCA?,elm_paper.pdf,10,0.00498
+Did the authors consider their dataset balanced?,elm_paper.pdf,12,considerably imbalanced
+What was the ratio of normal to bacterial to viral images?,elm_paper.pdf,12,1.06: 1.86: 1
+Why is feature standardization performed before applying PCA?,elm_paper.pdf,5,the covariance matrix
+How many hidden nodes and output nodes are used in the ELM architecture?,elm_paper.pdf,6,500 nodes in the hidden layer
+Which optimizer and how many epochs were used to train the CNN?,elm_paper.pdf,5,Adam optimizer
