@@ -2,10 +2,11 @@ import csv
 import re
 import sys
 from pathlib import Path
-from rag.retriever import HybridRetriever
 
 from rag.embedding import get_vector_store
 from rag.loader import load_pdf
+from rag.retriever import HybridRetriever, tokenize
+from rag.reranker import rerank
 
 EVAL_DIR = Path(__file__).parent
 K = 4
@@ -24,13 +25,17 @@ def build_retriever(questions, mode):
     store = get_vector_store(chunks)
     if mode == "hybrid":
         return HybridRetriever(store, chunks, k=K)
+    if mode == "rerank":
+        return HybridRetriever(store, chunks, k=20)
     return store.as_retriever(search_kwargs={"k": K})
 
+def clean(text):
+    return " ".join(tokenize(text))
 
-def find_position(docs, file, pages):
+def find_position(docs, file, pages, ans):
     for position, doc in enumerate(docs, start=1):
         page = doc.metadata["page"] + 1
-        if doc.metadata["source"] == file and page in pages:
+        if doc.metadata["source"] == file and page in pages and clean(ans) in clean(doc.page_content):
             return position
     return None
 
@@ -44,7 +49,9 @@ def main():
     for q in questions:
         pages = {int(p) for p in re.findall(r"\d+", q["pages"])}
         docs = retriever.invoke(q["question"])
-        position = find_position(docs, q["file"], pages)
+        if mode == "rerank":
+            docs = rerank(q["question"], docs, 4)
+        position = find_position(docs, q["file"], pages, q["ans"])
         positions.append(position)
         print(f"{position or 'MISS':>4}  {q['question']}")
 
