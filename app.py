@@ -9,6 +9,7 @@ from rag.loader import load_pdf
 from rag.embedding import get_vector_store
 from rag.chain import execute_chain
 from rag.retriever import HybridRetriever
+from rag.reranker import rerank
 
 st.set_page_config(page_title="DocuMind", page_icon="🧠", layout="wide")
 
@@ -94,9 +95,10 @@ if question := st.chat_input("Ask something about your PDF..."):
                 retriever = HybridRetriever(
                     st.session_state.vector_store,
                     st.session_state.chunks,
-                    k=4,
+                    k=20,
                 )
                 sources = retriever.invoke(question)
+                sources = rerank(question, sources, 4)
                 answer = execute_chain(sources, question)
 
             st.markdown(answer)
